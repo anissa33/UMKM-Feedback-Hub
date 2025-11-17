@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMKM Feedback Hub</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        :root {
+            --primary: #A8BBA3;
+            --secondary: #EBD9D1;
+            --accent: #B87C4C;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--light) 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, #8fa88a 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: var(--secondary) !important;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #a06a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(184, 124, 76, 0.3);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .rating-stars {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+        }
+        
+        .rating-stars i {
+            transition: all 0.2s ease;
+        }
+        
+        .rating-stars i:hover,
+        .rating-stars i.active {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #8fa88a 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        
+        .sentiment-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .sentiment-positive {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .sentiment-neutral {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .sentiment-negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .review-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .review-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .reply-box {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #8fa88a 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 50% 50% / 0 0 30px 30px;
+            margin-bottom: 50px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(168, 187, 163, 0.25);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 30px 0;
+        }
+        
+        .progress-bar {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="fas fa-comments"></i> UMKM Feedback Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('review')"><i class="fas fa-star"></i> Beri Ulasan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('testimonials')"><i class="fas fa-comments"></i> Testimoni</a>
+                    </li>
+                    <li class="nav-item" id="dashboardNav" style="display:none;">
+                        <a class="nav-link position-relative" href="#" onclick="showPage('dashboard')">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                            <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link" href="#" onclick="showPage('login')"><i class="fas fa-sign-in-alt"></i> Login UMKM</a>
+                    </li>
+                    <li class="nav-item" id="logoutNav" style="display:none;">
+                        <a class="nav-link" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page-section active">
+        <div class="hero-section">
+            <div class="container">
+                <h1><i class="fas fa-comments-dollar"></i> UMKM Feedback Hub</h1>
+                <p class="lead">Platform Ulasan & Analisis Kepuasan Pelanggan untuk UMKM</p>
+                <button class="btn btn-light btn-lg mt-3" onclick="showPage('review')">
+                    <i class="fas fa-star"></i> Berikan Ulasan Sekarang
+                </button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-star fa-3x mb-3" style="color: var(--accent);"></i>
+                        <h4>Beri Ulasan</h4>
+                        <p>Bagikan pengalaman Anda dengan mudah dan cepat</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-chart-pie fa-3x mb-3" style="color: var(--primary);"></i>
+                        <h4>Analisis Real-time</h4>
+                        <p>Dashboard dengan statistik dan analisis sentimen otomatis</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-comments fa-3x mb-3" style="color: var(--accent);"></i>
+                        <h4>Interaksi Langsung</h4>
+                        <p>UMKM dapat membalas dan berinteraksi dengan pelanggan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Page -->
+    <div id="reviewPage" class="page-section">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <h2 class="text-center mb-4"><i class="fas fa-star"></i> Berikan Ulasan Anda</h2>
+                        <form id="reviewForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Anda</label>
+                                <input type="text" class="form-control" id="reviewerName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                <div class="rating-stars text-center" id="ratingStars">
+                                    <i class="fas fa-star" data-rating="1"></i>
+                                    <i class="fas fa-star" data-rating="2"></i>
+                                    <i class="fas fa-star" data-rating="3"></i>
+                                    <i class="fas fa-star" data-rating="4"></i>
+                                    <i class="fas fa-star" data-rating="5"></i>
+                                </div>
+                                <input type="hidden" id="ratingValue" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Komentar</label>
+                                <textarea class="form-control" id="reviewComment" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane"></i> Kirim Ulasan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Page -->
+    <div id="testimonialsPage" class="page-section">
+        <div class="container mt-5">
+            <h2 class="text-center mb-4"><i class="fas fa-comments"></i> Testimoni Pelanggan</h2>
+            <div id="testimonialsList"></div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page-section">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <h2 class="text-center mb-4"><i class="fas fa-lock"></i> Login UMKM</h2>
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" class="form-control" id="loginUsername" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                            <div class="text-center mt-3">
+                                <small class="text-muted">Demo: username: <strong>admin</strong> / password: <strong>admin123</strong></small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page-section">
+        <div class="container mt-5">
+            <h2 class="text-center mb-4"><i class="fas fa-chart-line"></i> Dashboard UMKM</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-card text-center">
+                        <i class="fas fa-comments fa-2x mb-2"></i>
+                        <h3 id="totalReviews">0</h3>
+                        <p class="mb-0">Total Ulasan</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-card text-center">
+                        <i class="fas fa-star fa-2x mb-2"></i>
+                        <h3 id="avgRating">0.0</h3>
+                        <p class="mb-0">Rata-rata Rating</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-card text-center">
+                        <i class="fas fa-smile fa-2x mb-2"></i>
+                        <h3 id="positiveCount">0</h3>
+                        <p class="mb-0">Ulasan Positif</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="stat-card text-center">
+                        <i class="fas fa-bell fa-2x mb-2"></i>
+                        <h3 id="newReviews">0</h3>
+                        <p class="mb-0">Ulasan Baru</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4 p-4">
+                <h4 class="mb-3">Distribusi Rating</h4>
+                <div id="ratingDistribution"></div>
+            </div>
+
+            <div class="card p-4">
+                <h4 class="mb-3">Semua Ulasan</h4>
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize
+        let currentRating = 0;
+        let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+        let lastViewedCount = parseInt(localStorage.getItem('lastViewedCount')) || 0;
+
+        // Check login status on load
+        if (isLoggedIn) {
+            document.getElementById('loginNav').style.display = 'none';
+            document.getElementById('logoutNav').style.display = 'block';
+            document.getElementById('dashboardNav').style.display = 'block';
+            updateNotificationBadge();
+        }
+
+        // Rating Stars Interaction
+        const stars = document.querySelectorAll('#ratingStars i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                currentRating = parseInt(this.getAttribute('data-rating'));
+                document.getElementById('ratingValue').value = currentRating;
+                updateStars(currentRating);
+            });
+            
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                updateStars(rating);
+            });
+        });
+
+        document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+            updateStars(currentRating);
+        });
+
+        function updateStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Review Form Submit
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const review = {
+                id: Date.now(),
+                name: document.getElementById('reviewerName').value,
+                rating: currentRating,
+                comment: document.getElementById('reviewComment').value,
+                date: new Date().toLocaleDateString('id-ID'),
+                sentiment: analyzeSentiment(document.getElementById('reviewComment').value),
+                replies: [],
+                isNew: true
+            };
+            
+            reviews.unshift(review);
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            
+            // Reset form
+            this.reset();
+            currentRating = 0;
+            updateStars(0);
+            
+            // Show success message
+            alert('Terima kasih! Ulasan Anda berhasil dikirim! 🎉');
+            
+            // Update notification
+            updateNotificationBadge();
+            
+            // Go to testimonials
+            showPage('testimonials');
+        });
+
+        // Sentiment Analysis (Simple)
+        function analyzeSentiment(text) {
+            const positiveWords = ['bagus', 'baik', 'memuaskan', 'puas', 'senang', 'suka', 'recommended', 'mantap', 'top', 'excellent', 'ramah', 'cepat', 'lezat', 'enak'];
+            const negativeWords = ['buruk', 'jelek', 'kecewa', 'lambat', 'mahal', 'tidak', 'kurang', 'mengecewakan', 'payah'];
+            
+            const lowerText = text.toLowerCase();
+            let positiveCount = 0;
+            let negativeCount = 0;
+            
+            positiveWords.forEach(word => {
+                if (lowerText.includes(word)) positiveCount++;
+            });
+            
+            negativeWords.forEach(word => {
+                if (lowerText.includes(word)) negativeCount++;
+            });
+            
+            if (positiveCount > negativeCount) return 'positive';
+            if (negativeCount > positiveCount) return 'negative';
+            return 'neutral';
+        }
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple authentication (demo purpose)
+            if (username === 'admin' && password === 'admin123') {
+                isLoggedIn = true;
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('lastViewedCount', reviews.length);
+                lastViewedCount = reviews.length;
+                
+                document.getElementById('loginNav').style.display = 'none';
+                document.getElementById('logoutNav').style.display = 'block';
+                document.getElementById('dashboardNav').style.display = 'block';
+                
+                alert('Login berhasil! Selamat datang! 👋');
+                showPage('dashboard');
+                updateNotificationBadge();
+            } else {
+                alert('Username atau password salah! ❌');
+            }
+        });
+
+        // Logout
+        function logout() {
+            isLoggedIn = false;
+            localStorage.removeItem('isLoggedIn');
+            document.getElementById('loginNav').style.display = 'block';
+            document.getElementById('logoutNav').style.display = 'none';
+            document.getElementById('dashboardNav').style.display = 'none';
+            showPage('home');
+            alert('Anda telah logout! 👋');
+        }
+
+        // Show Page
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(page + 'Page').classList.add('active');
+            
+            if (page === 'testimonials') {
+                loadTestimonials();
+            } else if (page === 'dashboard' && isLoggedIn) {
+                loadDashboard();
+                // Mark reviews as viewed
+                reviews.forEach(review => review.isNew = false);
+                localStorage.setItem('reviews', JSON.stringify(reviews));
+                localStorage.setItem('lastViewedCount', reviews.length);
+                lastViewedCount = reviews.length;
+                updateNotificationBadge();
+            }
+        }
+
+        // Load Testimonials
+        function loadTestimonials() {
+            const container = document.getElementById('testimonialsList');
+            container.innerHTML = '';
+            
+            if (reviews.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>Belum ada testimoni</p></div>';
+                return;
+            }
+            
+            reviews.forEach(review => {
+                const sentimentClass = `sentiment-${review.sentiment}`;
+                const sentimentText = review.sentiment === 'positive' ? 'Positif' : 
+                                     review.sentiment === 'negative' ? 'Negatif' : 'Netral';
+                
+                let repliesHTML = '';
+                if (review.replies && review.replies.length > 0) {
+                    review.replies.forEach(reply => {
+                        repliesHTML += `
+                            <div class="reply-box mt-3">
+                                <strong><i class="fas fa-store"></i> Balasan UMKM:</strong>
+                                <p class="mb-0 mt-2">${reply.text}</p>
+                                <small class="text-muted">${reply.date}</small>
+                            </div>
+                        `;
+                    });
+                }
+                
+                container.innerHTML += `
+                    <div class="testimonial-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="mb-1">${review.name}</h5>
+                                <div class="text-warning">
+                                    ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                                    ${'<i class="far fa-star"></i>'.repeat(5 - review.rating)}
+                                </div>
+                            </div>
+                            <span class="sentiment-badge ${sentimentClass}">${sentimentText}</span>
+                        </div>
+                        <p class="mb-2">${review.comment}</p>
+                        <small class="text-muted"><i class="fas fa-calendar"></i> ${review.date}</small>
+                        ${repliesHTML}
+                    </div>
+                `;
+            });
+        }
+
+        // Load Dashboard
+        function loadDashboard() {
+            // Calculate stats
+            const totalReviews = reviews.length;
+            const avgRating = totalReviews > 0 ? 
+                (reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews).toFixed(1) : 0;
+            const positiveCount = reviews.filter(r => r.sentiment === 'positive').length;
+            const newCount = reviews.length - lastViewedCount;
+            
+            document.getElementById('totalReviews').textContent = totalReviews;
+            document.getElementById('avgRating').textContent = avgRating;
+            document.getElementById('positiveCount').textContent = positiveCount;
+            document.getElementById('newReviews').textContent = newCount;
+            
+            // Rating Distribution
+            const distribution = [0, 0, 0, 0, 0];
+            reviews.forEach(r => distribution[r.rating - 1]++);
+            
+            let distHTML = '';
+            for (let i = 5; i >= 1; i--) {
+                const count = distribution[i - 1];
+                const percentage = totalReviews > 0 ? (count / totalReviews * 100) : 0;
+                distHTML += `
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${i} <i class="fas fa-star text-warning"></i></span>
+                            <span>${count} ulasan</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: ${percentage}%" 
+                                 aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100">
+                                ${percentage.toFixed(0)}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('ratingDistribution').innerHTML = distHTML;
+            
+            // Reviews List with Reply Option
+            const reviewsContainer = document.getElementById('reviewsList');
+            reviewsContainer.innerHTML = '';
+            
+            if (reviews.length === 0) {
+                reviewsContainer.innerHTML = '<div class="text-center text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>Belum ada ulasan</p></div>';
+                return;
+            }
+            
+            reviews.forEach(review => {
+                const sentimentClass = `sentiment-${review.sentiment}`;
+                const sentimentText = review.sentiment === 'positive' ? 'Positif' : 
+                                     review.sentiment === 'negative' ? 'Negatif' : 'Netral';
+                
+                let repliesHTML = '';
+                if (review.replies && review.replies.length > 0) {
+                    review.replies.forEach(reply => {
+                        repliesHTML += `
+                            <div class="reply-box">
+                                <strong><i class="fas fa-store"></i> Balasan Anda:</strong>
+                                <p class="mb-0 mt-2">${reply.text}</p>
+                                <small class="text-muted">${reply.date}</small>
+                            </div>
+                        `;
+                    });
+                }
+                
+                reviewsContainer.innerHTML += `
+                    <div class="review-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="mb-1">${review.name}</h5>
+                                <div class="text-warning">
+                                    ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                                    ${'<i class="far fa-star"></i>'.repeat(5 - review.rating)}
+                                </div>
+                            </div>
+                            <span class="sentiment-badge ${sentimentClass}">${sentimentText}</span>
+                        </div>
+                        <p class="mb-2">${review.comment}</p>
+                        <small class="text-muted"><i class="fas fa-calendar"></i> ${review.date}</small>
+                        ${repliesHTML}
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-primary" onclick="showReplyForm(${review.id})">
+                                <i class="fas fa-reply"></i> Balas
+                            </button>
+                        </div>
+                        <div id="replyForm${review.id}" style="display:none;" class="mt-3">
+                            <textarea class="form-control mb-2" id="replyText${review.id}" rows="3" placeholder="Tulis balasan Anda..."></textarea>
+                            <button class="btn btn-sm btn-primary" onclick="submitReply(${review.id})">
+                                <i class="fas fa-paper-plane"></i> Kirim Balasan
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="hideReplyForm(${review.id})">
+                                <i class="fas fa-times"></i> Batal
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Show Reply Form
+        function showReplyForm(reviewId) {
+            document.getElementById('replyForm' + reviewId).style.display = 'block';
+        }
+
+        // Hide Reply Form
+        function hideReplyForm(reviewId) {
+            document.getElementById('replyForm' + reviewId).style.display = 'none';
+            document.getElementById('replyText' + reviewId).value = '';
+        }
+
+        // Submit Reply
+        function submitReply(reviewId) {
+            const replyText = document.getElementById('replyText' + reviewId).value.trim();
+            
+            if (!replyText) {
+                alert('Mohon tulis balasan Anda!');
+                return;
+            }
+            
+            const reviewIndex = reviews.findIndex(r => r.id === reviewId);
+            if (reviewIndex !== -1) {
+                if (!reviews[reviewIndex].replies) {
+                    reviews[reviewIndex].replies = [];
+                }
+                
+                reviews[reviewIndex].replies.push({
+                    text: replyText,
+                    date: new Date().toLocaleDateString('id-ID')
+                });
+                
+                localStorage.setItem('reviews', JSON.stringify(reviews));
+                alert('Balasan berhasil dikirim! ✅');
+                loadDashboard();
+            }
+        }
+
+        // Update Notification Badge
+        function updateNotificationBadge() {
+            if (!isLoggedIn) return;
+            
+            const newCount = reviews.length - lastViewedCount;
+            const badge = document.getElementById('notifBadge');
+            
+            if (newCount > 0) {
+                badge.textContent = newCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Initial load
+        updateNotificationBadge();
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.5s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
